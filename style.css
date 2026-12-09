@@ -1,0 +1,378 @@
+:root{
+  --krim:#fff4e6; --susu:#f6dfc3; --karamel:#d9a877; --coklat:#b98250;
+  --mocha:#8a5a35; --tua:#4a2c17; --pink:#f4b6b0; --madu:#f2b84b;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Quicksand',system-ui,sans-serif;font-weight:600;color:var(--tua);line-height:1.7;
+  background:radial-gradient(circle at 12px 12px,#f0d2ae 3px,transparent 4px) 0 0/36px 36px,var(--krim);
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;line-height:1.2}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hero,main,footer{position:relative;z-index:1}
+
+/* ===== ANIMASI UMUM ===== */
+@keyframes ngambang{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+@keyframes goyang{from{transform:rotate(-2deg) scale(1)}to{transform:rotate(2deg) scale(1.04)}}
+@keyframes napas{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.04)}}
+@keyframes lonjak{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-8deg)}60%{transform:translateY(0)}}
+@keyframes detak{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}45%{transform:scale(1.25)}}
+@keyframes kedip{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@keyframes layang{
+  0%{transform:translate(0,0) rotate(0)}50%{transform:translate(26px,-55vh) rotate(15deg)}
+  100%{transform:translate(-12px,-115vh) rotate(-10deg)}
+}
+@keyframes masuk{from{opacity:0;transform:translateY(46px) scale(.95)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+  .reveal{animation:masuk linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+
+/* ===== LATAR MELAYANG ===== */
+.latar{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.latar span{position:absolute;bottom:-50px;left:var(--x);font-size:var(--s,1.6rem);opacity:.55;animation:layang var(--t) var(--d) linear infinite}
+
+/* ===== BAGIAN ATAS: KHUSUS FOTO ===== */
+.hero{text-align:center;padding:56px 20px 56px;background:linear-gradient(#e7c49c,#f6dfc3 75%,transparent);border-radius:0 0 50% 50% / 0 0 36px 36px}
+.bingkai{position:relative;width:230px;margin:0 auto;animation:ngambang 3s ease-in-out infinite alternate}
+.foto{
+  position:relative;z-index:0;width:230px;height:230px;border-radius:50%;
+  border:8px solid #fff;box-shadow:0 0 0 8px var(--coklat),0 16px 34px rgba(74,44,23,.28);background:var(--karamel);
+}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.foto::before,.foto::after{
+  content:"";position:absolute;top:-30px;width:74px;height:74px;border-radius:50%;
+  background:var(--coklat);box-shadow:inset 0 0 0 14px var(--karamel);z-index:-1;
+}
+.foto::before{left:-12px;animation:kuping 1.8s ease-in-out infinite alternate}
+.foto::after{right:-12px;animation:kuping 1.8s -.9s ease-in-out infinite alternate}
+@keyframes kuping{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.kilau{position:absolute;font-size:1.6rem;animation:kedip 1.6s ease-in-out infinite}
+.kilau.k1{left:-34px;top:30px}.kilau.k2{right:-30px;top:90px;animation-delay:-.6s}.kilau.k3{left:-20px;bottom:10px;animation-delay:-1.1s}
+
+/* ===== NAMA & MENU ===== */
+.perkenalan{text-align:center;padding:10px 0 0}
+.perkenalan h1{font-size:clamp(2rem,7vw,3.2rem);display:inline-block;animation:napas 2.6s ease-in-out infinite alternate}
+.sapa{color:var(--mocha);font-size:1.1rem;margin-top:6px}
+.emo{display:inline-block;animation:lonjak 2s ease-in-out infinite}
+.menu{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.menu a{
+  text-decoration:none;color:var(--tua);background:#fff;padding:8px 18px;border-radius:99px;
+  border:2.5px solid var(--coklat);animation:ngambang 2.2s ease-in-out infinite alternate;
+}
+.menu a:nth-child(2){animation-delay:-1.1s}
+.menu a:hover,.menu a:focus-visible{background:var(--karamel);outline:none}
+
+/* ===== BAGIAN ===== */
+section{padding:44px 0}
+.judul{text-align:center;margin-bottom:26px}
+.judul h2{font-size:clamp(1.6rem,5vw,2.2rem)}
+.judul p{color:var(--mocha);max-width:520px;margin:6px auto 0}
+
+/* ===== TENTANG SAYA ===== */
+.tentang{background:#fff;border:3px dashed var(--karamel);border-radius:32px;padding:32px 28px;box-shadow:0 10px 0 var(--susu)}
+.tentang .pembuka{font-family:'Fredoka',sans-serif;font-size:1.35rem;font-weight:500;margin-bottom:12px}
+.tentang p+p{margin-top:12px}
+.lambai-emo{display:inline-block;transform-origin:70% 80%;animation:lambaiemo 1.2s ease-in-out infinite}
+@keyframes lambaiemo{0%,100%{transform:rotate(0)}25%{transform:rotate(20deg)}50%{transform:rotate(-8deg)}75%{transform:rotate(20deg)}}
+.sifat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.sifat span{
+  background:var(--susu);border:2.5px solid var(--karamel);border-radius:99px;padding:4px 16px;
+  font-family:'Fredoka',sans-serif;font-weight:500;animation:ngambang 1.8s var(--d,0s) ease-in-out infinite alternate;
+}
+.tentang .kutip{
+  margin-top:20px;padding:14px 18px;background:var(--susu);border-radius:20px;
+  border-left:8px solid var(--coklat);font-family:'Fredoka',sans-serif;font-weight:500;
+}
+
+/* ===== KARTU PROJECT ===== */
+.proyek{background:#fff;border-radius:34px;padding:28px 24px 30px;margin-bottom:34px;border:3px solid var(--karamel);box-shadow:0 10px 0 var(--susu)}
+.proyek header{text-align:center;margin-bottom:18px}
+.lencana{display:inline-block;background:var(--coklat);color:#fff;font-family:'Fredoka',sans-serif;padding:2px 16px;border-radius:99px;margin-bottom:8px;animation:goyang .8s ease-in-out infinite alternate}
+.proyek h3{font-size:1.5rem}
+.proyek header p{color:var(--mocha);max-width:480px;margin:4px auto 0}
+.tombol{
+  display:block;margin:20px auto 0;font-family:'Fredoka',sans-serif;font-size:1rem;font-weight:500;
+  background:var(--coklat);color:#fff;border:0;border-radius:99px;padding:10px 26px;cursor:pointer;box-shadow:0 5px 0 var(--mocha);
+}
+.tombol:hover{animation:goyang .3s ease-in-out infinite alternate}
+.tombol:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mocha)}
+.tombol:focus-visible,input:focus-visible+label{outline:4px solid var(--madu);outline-offset:3px}
+input.sembunyi{position:absolute;opacity:0;pointer-events:none}
+.skor{
+  text-align:center;font-family:'Fredoka',sans-serif;font-size:1.2rem;margin-bottom:12px;
+  background:var(--susu);display:table;margin-inline:auto;padding:4px 20px;border-radius:99px;
+}
+.skor b::after{content:counter(s)}
+.menang{display:none;text-align:center;margin-top:16px;padding:12px;border-radius:20px;background:#fff0c9;font-family:'Fredoka',sans-serif;animation:goyang .5s ease-in-out infinite alternate}
+
+/* ===== BERUANG CSS ===== */
+.teddy{position:relative;width:120px;height:120px;margin:0 auto;animation:napas 2.4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.teddy .ear{position:absolute;top:0;width:44px;height:44px;border-radius:50%;background:var(--mocha);box-shadow:inset 0 0 0 9px var(--karamel)}
+.teddy .l{left:6px}.teddy .r{right:6px}
+.teddy .head{position:absolute;inset:14px 6px 0;border-radius:50%;background:var(--coklat);box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
+.teddy .mulut{position:absolute;left:50%;bottom:16px;width:54px;height:40px;margin-left:-27px;border-radius:50%;background:#f1d3ae;transform-origin:50% 0}
+.teddy .hidung{position:absolute;left:50%;bottom:44px;width:18px;height:12px;margin-left:-9px;border-radius:50% 50% 60% 60%;background:var(--tua);z-index:2}
+.teddy .mata{position:absolute;top:50px;width:12px;height:13px;border-radius:50%;background:var(--tua);animation:kedipmata 4s infinite}
+@keyframes kedipmata{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.teddy .mata::after{content:"";position:absolute;top:2px;left:3px;width:4px;height:4px;border-radius:50%;background:#fff}
+.teddy .mata.a{left:33px}.teddy .mata.b{right:33px}
+.teddy .pipi{position:absolute;top:66px;width:16px;height:10px;border-radius:50%;background:var(--pink)}
+.teddy .pipi.a{left:20px}.teddy .pipi.b{right:20px}
+.teddy .tangan{
+  position:absolute;right:-18px;top:56px;width:30px;height:46px;border-radius:50%;z-index:3;
+  background:var(--coklat);box-shadow:inset 0 0 0 5px var(--karamel);transform-origin:50% 95%;
+  animation:lambai .6s ease-in-out infinite alternate;
+}
+@keyframes lambai{from{transform:rotate(-8deg)}to{transform:rotate(38deg)}}
+
+/* ===== GAME 1: RAWAT TEDDY ===== */
+.rawat-isi{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;max-width:580px;margin:0 auto}
+.panggung{position:relative;background:var(--susu);border-radius:30px;padding:46px 0 52px;border:3px dashed var(--karamel);overflow:hidden}
+.panggung .tw{position:relative;width:120px;margin:0 auto;transform:scale(1.3)}
+.efek{display:none;position:absolute;font-size:1.5rem}
+.snack{top:62px;right:-26px;animation:goyang .4s infinite alternate}
+.nada{top:0;right:-24px;animation:naik 1.6s linear infinite}
+.zzz{top:-6px;right:-20px;animation:naik 2.6s linear infinite}
+@keyframes naik{from{transform:translateY(20px);opacity:1}to{transform:translateY(-36px);opacity:0}}
+.pilih{display:grid;gap:10px}
+.pilih label{
+  display:flex;align-items:center;gap:10px;background:var(--krim);border:3px solid var(--karamel);
+  border-radius:99px;padding:8px 16px;cursor:pointer;transition:background .15s,transform .15s;
+}
+.pilih label:hover{transform:translateX(4px)}
+.pilih input:checked+label{background:var(--karamel);border-color:var(--mocha)}
+.status{text-align:center;margin-top:18px;font-family:'Fredoka',sans-serif;color:var(--mocha);min-height:30px}
+.status span{display:none}.status .s0{display:inline}
+.rawat:has(input:checked) .s0{display:none}
+.rawat:has(#r1:checked) .s1,.rawat:has(#r2:checked) .s2,.rawat:has(#r3:checked) .s3,.rawat:has(#r4:checked) .s4{display:inline}
+.rawat:has(#r1:checked) .snack{display:block}
+.rawat:has(#r1:checked) .mulut{animation:kunyah .3s infinite alternate}
+@keyframes kunyah{to{transform:scaleY(.65)}}
+.rawat:has(#r2:checked) .nada{display:block}
+.rawat:has(#r2:checked) .teddy{animation:joget .45s ease-in-out infinite alternate}
+@keyframes joget{from{transform:rotate(-10deg) translateY(0)}to{transform:rotate(10deg) translateY(-8px)}}
+.rawat:has(#r3:checked) .zzz{display:block}
+.rawat:has(#r3:checked) .teddy{animation-duration:4s}
+.rawat:has(#r3:checked) .mata{height:3px;margin-top:6px;border-radius:3px;animation:none}
+.rawat:has(#r3:checked) .mata::after{display:none}
+.rawat:has(#r4:checked) .teddy{animation:lompat .55s ease-out infinite alternate}
+@keyframes lompat{from{transform:translateY(0) scaleY(.92)}to{transform:translateY(-38px) scaleY(1.05)}}
+
+/* ===== GAME 2: TANGKAP TEDDY ===== */
+.g2{counter-reset:s}
+.lubang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:420px;margin:0 auto}
+.lubang{background:var(--susu);border-radius:24px}
+.lubang input:checked{counter-increment:s}
+.lubang label{display:block;position:relative;height:110px;overflow:hidden;pointer-events:none;border-radius:24px}
+.lubang label::after{
+  content:"";position:absolute;left:4%;right:4%;bottom:0;height:34px;background:var(--mocha);
+  border-radius:50%/60% 60% 40% 40%;box-shadow:inset 0 8px 0 rgba(0,0,0,.18);z-index:2;
+}
+.beruang{
+  position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:3.4rem;line-height:1;z-index:1;
+  transform:translateY(110%);cursor:pointer;animation:muncul 3s var(--d,0s) infinite;pointer-events:none;
+}
+@keyframes muncul{
+  0%,55%{transform:translateY(110%);pointer-events:none}
+  62%,88%{transform:translateY(-8%);pointer-events:auto}
+  95%,100%{transform:translateY(110%);pointer-events:none}
+}
+.bintang{display:none;position:absolute;top:2px;right:12%;font-size:1.6rem;z-index:3;animation:goyang .4s infinite alternate}
+.lubang input:checked+label .beruang{animation:joget .4s infinite alternate;transform:translateY(-8%);pointer-events:none}
+.lubang input:checked+label .bintang{display:block}
+.g2:has(#t1:checked):has(#t2:checked):has(#t3:checked):has(#t4:checked):has(#t5:checked):has(#t6:checked) .menang{display:block}
+
+/* ===== GAME 3: POP BALON ===== */
+.g3{counter-reset:s}
+.langit{
+  position:relative;height:300px;max-width:440px;margin:0 auto;overflow:hidden;border-radius:28px;
+  background:linear-gradient(#ffe9d0,#f6dfc3 60%,#e7c49c);border:3px solid var(--karamel);
+}
+.langit input:checked{counter-increment:s}
+.langit label{
+  position:absolute;bottom:-100px;left:var(--x);width:58px;cursor:pointer;
+  animation:terbang var(--t) var(--d) linear infinite;
+}
+@keyframes terbang{
+  0%{transform:translate(0,0)}25%{transform:translate(12px,-130px)}50%{transform:translate(-12px,-260px)}
+  75%{transform:translate(12px,-390px)}100%{transform:translate(0,-520px)}
+}
+.bal{
+  display:block;position:relative;width:58px;height:70px;background:var(--w);color:var(--tua);
+  border-radius:50% 50% 48% 48%/58% 58% 42% 42%;text-align:center;line-height:68px;font-size:1.1rem;
+  box-shadow:inset -8px -8px 0 rgba(0,0,0,.08),inset 6px 6px 0 rgba(255,255,255,.35);
+}
+.bal::before{content:"";position:absolute;top:-6px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--w);box-shadow:31px 0 0 var(--w);z-index:-1}
+.bal::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:34px;background:var(--mocha)}
+.langit input:checked+label{animation-play-state:paused;pointer-events:none}
+.langit input:checked+label .bal{animation:pop .35s forwards}
+@keyframes pop{40%{transform:scale(1.25)}100%{transform:scale(1.7);opacity:0}}
+.g3:has(#b1:checked):has(#b2:checked):has(#b3:checked):has(#b4:checked):has(#b5:checked):has(#b6:checked) .menang{display:block}
+
+/* ===== TAMBAHAN: 3 GAME TANTANGAN (TANPA JAVASCRIPT) ===== */
+@keyframes jadiBisa{from{pointer-events:none}to{pointer-events:auto}}
+@keyframes jadiLihat{from{visibility:hidden}to{visibility:visible}}
+@keyframes jadiHilang{from{visibility:visible}to{visibility:hidden}}
+@keyframes tkA{0%{transform:translateX(0%)}12%{transform:translateX(111%)}20%{transform:translateX(111%)}32%{transform:translateX(222%)}40%{transform:translateX(222%)}52%{transform:translateX(222%)}60%{transform:translateX(222%)}72%{transform:translateX(0%)}80%{transform:translateX(0%)}92%{transform:translateX(111%)}100%{transform:translateX(111%)}}
+@keyframes tkB{0%{transform:translateX(111%)}12%{transform:translateX(0%)}20%{transform:translateX(0%)}32%{transform:translateX(0%)}40%{transform:translateX(0%)}52%{transform:translateX(111%)}60%{transform:translateX(111%)}72%{transform:translateX(111%)}80%{transform:translateX(111%)}92%{transform:translateX(0%)}100%{transform:translateX(0%)}}
+@keyframes tkC{0%{transform:translateX(222%)}12%{transform:translateX(222%)}20%{transform:translateX(222%)}32%{transform:translateX(111%)}40%{transform:translateX(111%)}52%{transform:translateX(0%)}60%{transform:translateX(0%)}72%{transform:translateX(222%)}80%{transform:translateX(222%)}92%{transform:translateX(222%)}100%{transform:translateX(222%)}}
+
+.pesan{position:relative;height:56px;margin-top:14px}
+.gm{visibility:hidden;position:absolute;left:0;right:0;top:0;padding:10px 12px;border-radius:20px;text-align:center;font-family:'Fredoka',sans-serif;line-height:1.3}
+.gm.ok{background:#fff0c9;border:2.5px solid var(--madu)}
+.gm.no{background:#ffe1dc;border:2.5px solid #e8928a}
+.stat{position:relative;height:28px;margin-top:14px;text-align:center;font-family:'Fredoka',sans-serif;color:var(--mocha)}
+.stat span{position:absolute;left:0;right:0;top:0;visibility:hidden}
+.stat .st0{visibility:visible}
+label.tombol{width:max-content;text-align:center}
+
+/* ---- GAME 4: TEBAK CANGKIR MADU ---- */
+.g4{--T:7s}
+.g4:has(#lv2:checked){--T:4.5s}
+.g4:has(#lv3:checked){--T:3s}
+.g4 .tingkat{grid-template-columns:repeat(3,1fr);max-width:380px;margin:0 auto 18px}
+.g4 .tingkat label{justify-content:center;padding:6px 8px;font-size:.95rem}
+.g4:has(#go4:checked) .tingkat{pointer-events:none;opacity:.55}
+.cps{position:relative;height:104px;max-width:330px;margin:0 auto}
+.cp{position:absolute;left:0;top:18px;width:30%;height:82px}
+.cp.A{transform:translateX(0)}.cp.B{transform:translateX(111%)}.cp.C{transform:translateX(222%)}
+.g4:has(#go4:checked) .cp.A{animation:tkA var(--T) 1.4s ease-in-out both}
+.g4:has(#go4:checked) .cp.B{animation:tkB var(--T) 1.4s ease-in-out both}
+.g4:has(#go4:checked) .cp.C{animation:tkC var(--T) 1.4s ease-in-out both}
+.cp .isi{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:2.4rem;line-height:1}
+.cp label{display:block;position:absolute;inset:0;z-index:2;cursor:pointer;pointer-events:none}
+.g4:has(#go4:checked) .cp label{animation:jadiBisa .01s calc(var(--T) + 1.4s) forwards}
+.g4:has(.pil:checked) .cp label{pointer-events:none !important}
+.cp .tutup{
+  display:block;position:relative;height:100%;border:3px solid var(--mocha);border-radius:24px 24px 10px 10px;box-shadow:0 5px 0 var(--susu);
+  background:
+    radial-gradient(circle at 30% 42%,var(--tua) 0 4px,transparent 5px),radial-gradient(circle at 70% 42%,var(--tua) 0 4px,transparent 5px),
+    radial-gradient(ellipse at 50% 66%,#f1d3ae 0 15px,transparent 16px),
+    radial-gradient(circle at 17% 64%,var(--pink) 0 5px,transparent 6px),radial-gradient(circle at 83% 64%,var(--pink) 0 5px,transparent 6px),var(--coklat);
+  transition:transform .4s cubic-bezier(.3,1.5,.5,1);
+}
+.cp .tutup::before,.cp .tutup::after{content:"";position:absolute;top:-11px;width:24px;height:24px;border-radius:50%;background:var(--mocha);z-index:-1}
+.cp .tutup::before{left:4px}.cp .tutup::after{right:4px}
+.cp label:hover .tutup{transform:translateY(-8px)}
+.cp.B .tutup{transform:translateY(-56px)}
+.g4:has(#go4:checked) .cp.B .tutup{transform:none;transition-delay:.7s}
+.g4:has(.pil:checked) .cp .tutup{transform:translateY(-56px) !important;transition-delay:0s !important}
+.g4:has(#go4:checked) .st0{visibility:hidden}
+.g4:has(#go4:checked) .st1{animation:jadiHilang calc(var(--T) + 1.4s) both}
+.g4:has(#go4:checked) .st2{animation:jadiLihat .01s calc(var(--T) + 1.4s) forwards}
+.g4:has(.pil:checked) .st2{visibility:hidden !important}
+.g4:has(#go4:checked) .mulai4{display:none}
+.g4:has(#c2:checked) .ok{visibility:visible}
+.g4:has(#c1:checked) .no,.g4:has(#c3:checked) .no{visibility:visible}
+
+/* ---- GAME 5: INGAT URUTAN AJAIB ---- */
+@keyframes nyala5{0%,100%{transform:none;filter:none}15%,85%{transform:scale(1.15);filter:brightness(1.3) saturate(1.4);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 22px 8px var(--madu)}}
+@keyframes surut5{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.pdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:340px;margin:16px auto 0}
+.pd{position:relative}
+.pd label{
+  position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;background:var(--c);
+  border:3px solid var(--mocha);box-shadow:0 6px 0 var(--mocha);font-size:2.5rem;line-height:1;cursor:pointer;pointer-events:none;
+  transition:transform .12s,box-shadow .12s;
+}
+.g5:has(#go5:checked) .pd label{animation:jadiBisa .01s 6.3s forwards,nyala5 .8s var(--dl) both}
+.pd input:checked+label{transform:translateY(5px);box-shadow:0 1px 0 var(--mocha);filter:brightness(.93);pointer-events:none !important}
+.pd input:checked+label::after{content:"✓";position:absolute;right:-2px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#7fb77e;color:#fff;border:2px solid #fff;font-family:'Fredoka',sans-serif;font-size:.9rem}
+/* PERBAIKAN: animasi nyala tidak menimpa tampilan "tertekan" setelah bulatan diketuk */
+.g5 .pd input:checked+label{animation:none !important}
+.bar5{max-width:340px;height:12px;margin:18px auto 0;border-radius:99px;border:2.5px solid var(--karamel);background:var(--susu);overflow:hidden}
+.bar5 i{display:block;height:100%;background:var(--madu);transform-origin:0 0}
+.g5:has(#go5:checked) .bar5 i{animation:surut5 14s linear 6.3s both}
+.g5:has(#go5:checked) .st0{visibility:hidden}
+.g5:has(#go5:checked) .st1{animation:jadiHilang 6.3s both}
+.g5:has(#go5:checked) .st2{animation:jadiLihat .01s 6.3s forwards}
+.g5:has(#go5:checked) .mulai5{display:none}
+.habis5{visibility:hidden}
+.g5:has(#go5:checked) .habis5{animation:jadiLihat .01s 20.3s forwards}
+.g5:has(#q1:checked):has(#q2:checked):has(#q3:checked):has(#q4:checked):has(#q5:checked):has(#q6:checked) .ok5{visibility:visible}
+.g5:has(#q1:checked):has(#q2:checked):has(#q3:checked):has(#q4:checked):has(#q5:checked):has(#q6:checked) .habis5,.g5:has(#q1:checked):has(#q2:checked):has(#q3:checked):has(#q4:checked):has(#q5:checked):has(#q6:checked) .st2{display:none}
+.g5:has(#q1:checked):has(#q2:checked):has(#q3:checked):has(#q4:checked):has(#q5:checked):has(#q6:checked) .bar5 i{animation-play-state:paused}
+.g5:has(#q1:checked):has(#q2:checked):has(#q3:checked):has(#q4:checked):has(#q5:checked):has(#q6:checked) .pd label{pointer-events:none !important}
+.g5:has(#q2:checked):not(:has(#q1:checked)) .pd label,.g5:has(#q3:checked):not(:has(#q2:checked)) .pd label,.g5:has(#q4:checked):not(:has(#q3:checked)) .pd label,.g5:has(#q5:checked):not(:has(#q4:checked)) .pd label,.g5:has(#q6:checked):not(:has(#q5:checked)) .pd label{pointer-events:none !important}
+.g5:has(#q2:checked):not(:has(#q1:checked)) .no5,.g5:has(#q3:checked):not(:has(#q2:checked)) .no5,.g5:has(#q4:checked):not(:has(#q3:checked)) .no5,.g5:has(#q5:checked):not(:has(#q4:checked)) .no5,.g5:has(#q6:checked):not(:has(#q5:checked)) .no5{visibility:visible}
+.g5:has(#q2:checked):not(:has(#q1:checked)) .habis5,.g5:has(#q3:checked):not(:has(#q2:checked)) .habis5,.g5:has(#q4:checked):not(:has(#q3:checked)) .habis5,.g5:has(#q5:checked):not(:has(#q4:checked)) .habis5,.g5:has(#q6:checked):not(:has(#q5:checked)) .habis5{display:none}
+.g5:has(#q2:checked):not(:has(#q1:checked)) .bar5 i,.g5:has(#q3:checked):not(:has(#q2:checked)) .bar5 i,.g5:has(#q4:checked):not(:has(#q3:checked)) .bar5 i,.g5:has(#q5:checked):not(:has(#q4:checked)) .bar5 i,.g5:has(#q6:checked):not(:has(#q5:checked)) .bar5 i{animation-play-state:paused}
+.g5:has(#q2:checked):not(:has(#q1:checked)) .st2,.g5:has(#q3:checked):not(:has(#q2:checked)) .st2,.g5:has(#q4:checked):not(:has(#q3:checked)) .st2,.g5:has(#q5:checked):not(:has(#q4:checked)) .st2,.g5:has(#q6:checked):not(:has(#q5:checked)) .st2{visibility:hidden !important}
+
+/* ---- GAME 6: SEBERANGI SUNGAI ---- */
+@keyframes pasang{from{height:60px}to{height:240px}}
+@keyframes denyut{from{box-shadow:0 0 0 0 rgba(255,255,255,.95)}to{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.sg-adegan{position:relative;height:240px;max-width:440px;margin:0 auto;border-radius:28px;overflow:hidden;border:3px solid var(--karamel);background:linear-gradient(#bfe6ff,#e8f7ff 62%)}
+.sg-adegan>*{position:absolute}
+.sg-awan{top:14px;left:10%;font-size:2.4rem;line-height:1;animation:ngambang 3s ease-in-out infinite alternate}
+.air6{left:0;right:0;bottom:0;height:60px;z-index:1;background:linear-gradient(#6ec6f0,#3fa7d6)}
+.air6::before{content:"";position:absolute;left:0;right:0;top:-8px;height:16px;background:radial-gradient(circle at 10px 16px,#6ec6f0 9px,transparent 10px) 0 0/20px 16px repeat-x}
+.g6:has(#go6:checked) .air6{animation:pasang 13s linear forwards}
+.tepi{bottom:0;height:62px;z-index:2;background:#a8d58f;border-top:5px solid #7fb77e}
+.tepi.kiri{left:0;width:13%;border-radius:0 18px 0 0}.tepi.kanan{right:0;width:13%;border-radius:18px 0 0 0}
+.sg-pohon{left:1%;bottom:64px;font-size:2.2rem;line-height:1;z-index:3}
+.sg-rumah{right:2%;bottom:64px;font-size:2.6rem;line-height:1;z-index:3}
+.g6:has(#s7:checked) .sg-rumah{animation:lonjak 1s ease-in-out infinite}
+.batu{left:var(--x);bottom:var(--y);width:38px;height:26px;margin-left:-19px;z-index:4}
+.batu label{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#8fd18f;border:3px solid #5fae62;
+  color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;pointer-events:none;text-shadow:0 1px 0 #3d8a40;
+}
+.batu label::before{content:"";position:absolute;inset:-12px}
+.batu input:checked+label{background:#5fae62;border-color:#3d8a40}
+.g6 .batu input:checked+label{pointer-events:none !important}
+.g6:has(#go6:checked) .b1 label,.g6 .batu:has(input:checked)+.batu label{pointer-events:auto}
+.g6:has(#go6:checked) .b1 input:not(:checked)+label,.g6 .batu:has(input:checked)+.batu input:not(:checked)+label{animation:denyut .8s ease-out infinite}
+.g6:has(#go6:checked) .b1 input:not(:checked)+label{outline:none}
+.sg-teddy{left:calc(4% - 4px);bottom:64px;font-size:2.4rem;line-height:1;z-index:5;transition:left .35s cubic-bezier(.3,1.5,.5,1),bottom .35s cubic-bezier(.3,1.5,.5,1)}
+.g6:has(#s1:checked) .sg-teddy{left:calc(17% - 19px);bottom:calc(74px + 12px)}
+.g6:has(#s2:checked) .sg-teddy{left:calc(28% - 19px);bottom:calc(110px + 12px)}
+.g6:has(#s3:checked) .sg-teddy{left:calc(39% - 19px);bottom:calc(74px + 12px)}
+/* ---- DILENGKAPI: bagian CSS yang terpotong ---- */
+.g6:has(#s4:checked) .sg-teddy{left:calc(50% - 19px);bottom:calc(110px + 12px)}
+.g6:has(#s5:checked) .sg-teddy{left:calc(61% - 19px);bottom:calc(74px + 12px)}
+.g6:has(#s6:checked) .sg-teddy{left:calc(72% - 19px);bottom:calc(110px + 12px)}
+.g6:has(#s7:checked) .sg-teddy{left:calc(83% - 19px);bottom:calc(74px + 12px)}
+.g6:has(#s7:checked) .air6{animation-play-state:paused}
+.hanyut{inset:0;z-index:10;visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:rgba(63,167,214,.88);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;line-height:1.4}
+.g6:has(#go6:checked) .hanyut{animation:jadiLihat .01s 13s forwards}
+.g6:has(#s7:checked) .hanyut{display:none}
+.g6:has(#go6:checked) .st0{visibility:hidden}
+.g6:has(#go6:checked) .st1{visibility:visible;animation:jadiHilang .01s 13s forwards}
+.g6:has(#s7:checked) .st1{visibility:hidden !important}
+.g6:has(#go6:checked) .mulai6{display:none}
+.g6:has(#s7:checked) .ok6{visibility:visible}
+
+/* ===== PENUTUP ===== */
+.penutup{text-align:center}
+.penutup .teddy{transform:scale(1.25);margin:10px auto 18px}
+.gelembung{
+  position:relative;background:#fff;border:3px solid var(--karamel);border-radius:26px;
+  padding:16px 22px;max-width:440px;margin:26px auto 0;box-shadow:0 8px 0 var(--susu);
+  animation:ngambang 2.8s ease-in-out infinite alternate;
+}
+.gelembung::before{
+  content:"";position:absolute;left:50%;top:-13px;width:22px;height:22px;background:#fff;
+  border-left:3px solid var(--karamel);border-top:3px solid var(--karamel);transform:translateX(-50%) rotate(45deg);
+}
+.ketik{font-family:'Fredoka',sans-serif;font-size:1.25rem;font-weight:500;animation:ketik 7s steps(30,end) infinite}
+@keyframes ketik{0%{clip-path:inset(0 100% 0 0)}55%,88%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+.pesan-akhir{max-width:560px;margin:22px auto 0}
+.pesan-akhir p+p{margin-top:10px}
+.pita{overflow:hidden;background:var(--coklat);color:#fff;border-radius:99px;padding:10px 0;margin-top:30px;border:3px solid var(--mocha)}
+.pita div{display:flex;width:max-content;animation:geser 20s linear infinite}
+.pita span{padding:0 26px;white-space:nowrap;font-family:'Fredoka',sans-serif;font-weight:500}
+@keyframes geser{to{transform:translateX(-50%)}}
+
+footer{text-align:center;padding:34px 20px 44px;color:var(--mocha);background:var(--susu);border-radius:50% 50% 0 0/30px 30px 0 0;margin-top:30px}
+.detak{display:inline-block;animation:detak 1.4s ease-in-out infinite}
+
+@media (max-width:560px){
+  .rawat-isi{grid-template-columns:1fr}
+  .beruang{font-size:2.6rem}
+  .lubang-grid{gap:8px}
+  .kilau.k1{left:-14px}.kilau.k2{right:-12px}
+}
